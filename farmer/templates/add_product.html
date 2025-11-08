@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>புதிய பொருளைச் சேர்க்க</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', 'Arial Unicode MS', 'Nirmala UI', sans-serif;
+        }
+        
+        .product-form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-title {
+            color: #2c8a47;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-control:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .file-upload-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 12px;
+            border: 2px dashed #ced4da;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-label:hover {
+            border-color: #28a745;
+            background-color: #f8f9fa;
+        }
+        
+        .file-upload-icon {
+            font-size: 2rem;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-upload-text {
+            color: #6c757d;
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(40, 167, 69, 0.2);
+            border: none;
+            color: #28a745;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .language-toggle:hover {
+            background: rgba(40, 167, 69, 0.3);
+        }
+        
+        .tamil {
+            font-family: 'Arial Unicode MS', 'Nirmala UI', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <button class="language-toggle" id="languageToggle">English</button>
+    
+    <div class="container">
+        <div class="product-form-container">
+            <h2 class="form-title"><i class="fas fa-plus-circle me-2"></i><span id="formTitle">புதிய பொருளைச் சேர்க்க</span></h2>
+            
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="name" class="form-label" id="productNameLabel">பொருளின் பெயர்</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="பொருளின் பெயரை உள்ளிடவும்" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="quantity" class="form-label" id="quantityLabel">அளவு</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-boxes"></i></span>
+                        <input type="number" class="form-control" id="quantity" name="quantity" placeholder="அளவை உள்ளிடவும்" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="price" class="form-label" id="priceLabel">விலை (₹)</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-rupee-sign"></i></span>
+                        <input type="number" class="form-control" id="price" name="price" placeholder="விலையை உள்ளிடவும்" min="0" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" id="productImageLabel">பொருளின் படம்</label>
+                    <div class="file-upload-wrapper">
+                        <label class="file-upload-label">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text" id="uploadText">
+                                பதிவேற்ற கிளிக் செய்யவும் அல்லது இழுத்து விடவும்<br>
+                                <small>PNG, JPG, JPEG (அதிகபட்சம் 5MB)</small>
+                            </div>
+                            <input type="file" class="file-upload-input" id="image" name="image" accept="image/*" required onchange="previewFile()">
+                        </label>
+                        <img id="preview" class="preview-image" alt="பொருளின் முன்னோட்டம்">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-plus-circle me-2"></i> <span id="submitText">பொருளைச் சேர்க்க</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Language toggle functionality
+        const languageToggle = document.getElementById('languageToggle');
+        let currentLanguage = 'tamil';
+        
+        // English translations
+        const englishText = {
+            formTitle: "Add New Product",
+            productNameLabel: "Product Name",
+            productNamePlaceholder: "Enter product name",
+            quantityLabel: "Quantity",
+            quantityPlaceholder: "Enter quantity",
+            priceLabel: "Price (₹)",
+            pricePlaceholder: "Enter price",
+            productImageLabel: "Product Image",
+            uploadText: "Click to upload or drag and drop<br><small>PNG, JPG, JPEG (Max 5MB)</small>",
+            submitText: "Add Product",
+            toggleText: "தமிழ்"
+        };
+        
+        // Tamil translations
+        const tamilText = {
+            formTitle: "புதிய பொருளைச் சேர்க்க",
+            productNameLabel: "பொருளின் பெயர்",
+            productNamePlaceholder: "பொருளின் பெயரை உள்ளிடவும்",
+            quantityLabel: "அளவு",
+            quantityPlaceholder: "அளவை உள்ளிடவும்",
+            priceLabel: "விலை (₹)",
+            pricePlaceholder: "விலையை உள்ளிடவும்",
+            productImageLabel: "பொருளின் படம்",
+            uploadText: "பதிவேற்ற கிளிக் செய்யவும் அல்லது இழுத்து விடவும்<br><small>PNG, JPG, JPEG (அதிகபட்சம் 5MB)</small>",
+            submitText: "பொருளைச் சேர்க்க",
+            toggleText: "English"
+        };
+        
+        // Toggle between languages
+        languageToggle.addEventListener('click', function() {
+            const textElements = {
+                formTitle: 'formTitle',
+                productNameLabel: 'productNameLabel',
+                quantityLabel: 'quantityLabel',
+                priceLabel: 'priceLabel',
+                productImageLabel: 'productImageLabel',
+                uploadText: 'uploadText',
+                submitText: 'submitText'
+            };
+            
+            // Update input placeholders
+            document.getElementById('name').placeholder = 
+                currentLanguage === 'tamil' ? englishText.productNamePlaceholder : tamilText.productNamePlaceholder;
+            document.getElementById('quantity').placeholder = 
+                currentLanguage === 'tamil' ? englishText.quantityPlaceholder : tamilText.quantityPlaceholder;
+            document.getElementById('price').placeholder = 
+                currentLanguage === 'tamil' ? englishText.pricePlaceholder : tamilText.pricePlaceholder;
+            
+            // Update all text elements
+            for (const [elementId, textKey] of Object.entries(textElements)) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.innerHTML = currentLanguage === 'tamil' ? englishText[textKey] : tamilText[textKey];
+                }
+            }
+            
+            // Update toggle button text
+            languageToggle.textContent = currentLanguage === 'tamil' ? 'தமிழ்' : 'English';
+            
+            // Toggle Tamil font class
+            document.body.classList.toggle('tamil');
+            
+            // Update current language
+            currentLanguage = currentLanguage === 'tamil' ? 'english' : 'tamil';
+        });
+
+        function previewFile() {
+            const preview = document.getElementById('preview');
+            const file = document.querySelector('input[type=file]').files[0];
+            const reader = new FileReader();
+
+            reader.onloadend = function() {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+            }
+
+            if (file) {
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

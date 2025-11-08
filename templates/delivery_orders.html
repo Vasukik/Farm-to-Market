@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --success-color: #1cc88a;
+            --danger-color: #e74a3b;
+            --warning-color: #f6c23e;
+            --info-color: #36b9cc;
+        }
+        
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .order-container {
+            background: white;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            padding: 1.5rem;
+            margin: 2rem auto;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e3e6f0;
+        }
+        
+        .order-title {
+            color: #4e73df;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .order-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .order-table thead th {
+            background-color: #f8f9fc;
+            color: #5a5c69;
+            font-weight: 700;
+            padding: 1rem;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e3e6f0;
+            position: sticky;
+            top: 0;
+        }
+        
+        .order-table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #e3e6f0;
+            color: #5a5c69;
+        }
+        
+        .order-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .order-table tbody tr:hover {
+            background-color: #f8f9fc;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.7rem;
+            border-radius: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .status-pending {
+            background-color: #f6f0e4;
+            color: #f6c23e;
+        }
+        
+        .status-accepted {
+            background-color: #e6f7f0;
+            color: #1cc88a;
+        }
+        
+        .status-rejected {
+            background-color: #faeaea;
+            color: #e74a3b;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-action {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .btn-accept {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-accept:hover {
+            background-color: #17a673;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .btn-reject {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-reject:hover {
+            background-color: #d62c1a;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #858796;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #dddfeb;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .order-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="order-container">
+            <div class="order-header">
+                <h2 class="order-title"><i class="fas fa-clipboard-list me-2"></i>Order Management</h2>
+            </div>
+            
+            {% if orders %}
+            <div class="table-responsive">
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>User </th>
+                            <th>Email</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in orders %}
+                        <tr>
+                            <td>{{ o[1] }}</td>
+                            <td>{{ o[2] }}</td>
+                            <td>{{ o[3] }}</td>
+                            <td>{{ o[4] }}</td>
+                            <td>
+                                <span class="status-badge 
+                                    {% if o[5] == 'Pending' %}status-pending
+                                    {% elif o[5] == 'Accepted' %}status-accepted
+                                    {% elif o[5] == 'Rejected' %}status-rejected
+                                    {% endif %}">
+                                    <i class="fas 
+                                        {% if o[5] == 'Pending' %}fa-clock
+                                        {% elif o[5] == 'Accepted' %}fa-check-circle
+                                        {% elif o[5] == 'Rejected' %}fa-times-circle
+                                        {% endif %} me-1"></i>
+                                    {{ o[5] }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/order_status/{{ o[0] }}/Accepted" class="btn-action btn-accept">
+                                        <i class="fas fa-check"></i> Accept
+                                    </a>
+                                    <a href="/order_status/{{ o[0] }}/Rejected" class="btn-action btn-reject">
+                                        <i class="fas fa-times"></i> Reject
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <h4>No Orders Found</h4>
+                <p>There are currently no orders to display.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your Feedback</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        .form-group:focus-within label {
+            color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        .rating input {
+            display: none;
+        }
+        .rating label {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #d1d5db;
+            transition: all 0.2s ease;
+        }
+        .rating input:checked ~ label {
+            color: #f59e0b;
+        }
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #fbbf24;
+        }
+        .rating input:checked + label:hover,
+        .rating input:checked + label:hover ~ label,
+        .rating input:checked ~ label:hover,
+        .rating input:checked ~ label:hover ~ label {
+            color: #fcd34d;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen flex items-center justify-center p-4">
+    <div class="animate__animated animate__fadeIn w-full max-w-md">
+        <div class="bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl">
+            <!-- Header with decorative element -->
+            <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold">
+                            <i class="fas fa-comment-dots mr-2"></i> Share Your Feedback
+                        </h1>
+                        <p class="text-blue-100 mt-1">We value your opinion</p>
+                    </div>
+                    <div class="bg-white/20 p-3 rounded-full">
+                        <i class="fas fa-pencil-alt text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form container -->
+            <div class="p-6">
+                <form action="{{ url_for('submit_feedback') }}" method="POST" class="space-y-6">
+                    <!-- Name field -->
+                    <div class="form-group">
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                            <i class="fas fa-user mr-1"></i> Your Name
+                        </label>
+                        <div class="relative">
+                            <input type="text" name="name" id="name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                                placeholder="John Doe">
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <i class="fas fa-check-circle text-green-500 opacity-0" id="name-valid"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                            <i class="fas fa-envelope mr-1"></i> Email Address
+                        </label>
+                        <div class="relative">
+                            <input type="email" name="email" id="email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                                placeholder="your@email.com">
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <i class="fas fa-check-circle text-green-500 opacity-0" id="email-valid"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rating field -->
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-gray-700 mb-2 transition-all duration-200">
+                            <i class="fas fa-star mr-1"></i> How would you rate your experience?
+                        </label>
+                        <div class="rating flex justify-center space-x-2">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5" title="Excellent">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" title="Good">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" title="Average">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" title="Poor">★</label>
+                            <input type="radio" id="star1" name="rating" value="1" checked>
+                            <label for="star1" title="Terrible">★</label>
+                        </div>
+                    </div>
+
+                    <!-- Message field -->
+                    <div class="form-group">
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                            <i class="fas fa-comment mr-1"></i> Your Feedback
+                        </label>
+                        <textarea name="message" id="message" rows="4" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                            placeholder="Share your thoughts with us..."></textarea>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md hover:shadow-lg flex items-center justify-center">
+                        <i class="fas fa-paper-plane mr-2"></i> Submit Feedback
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gray-50 px-6 py-4 text-center">
+                <p class="text-sm text-gray-600">
+                    <i class="fas fa-lock mr-1"></i> Your information is secure and will not be shared
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation indicators
+        document.getElementById('name').addEventListener('input', function() {
+            const validIcon = document.getElementById('name-valid');
+            validIcon.style.opacity = this.value.length > 0 ? '1' : '0';
+        });
+
+        document.getElementById('email').addEventListener('input', function() {
+            const validIcon = document.getElementById('email-valid');
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value);
+            validIcon.style.opacity = isValid ? '1' : '0';
+            validIcon.className = isValid ? 
+                'fas fa-check-circle text-green-500' : 
+                'fas fa-times-circle text-red-500';
+        });
+
+        // Add animation to form elements when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.animationDelay = `${index * 0.1}s`;
+                group.classList.add('animate__animated', 'animate__fadeInUp');
+            });
+        });
+    </script>
+</body>
+</html>

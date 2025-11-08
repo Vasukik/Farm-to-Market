@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Portal - Gateway to Agricultural Services</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #2e7d32;
+            --agri-light: #8bc34a;
+            --agri-dark: #1b5e20;
+            --agri-gold: #ffc107;
+        }
+        
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1531492746076-161ca6b3322b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--agri-green);
+        }
+        
+        .agri-nav {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 2rem;
+        }
+        
+        .nav-btn {
+            margin: 0 0.5rem;
+            border-radius: 25px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-btn {
+            background-color: var(--agri-green);
+            color: white;
+        }
+        
+        .farmer-btn {
+            background-color: #1565c0;
+            color: white;
+        }
+        
+        .admin-btn {
+            background-color: #6a1b9a;
+            color: white;
+        }
+        
+        .delivery-btn {
+            background-color: var(--agri-gold);
+            color: #212121;
+        }
+        
+        .hero-section {
+            margin-top: 5rem;
+            text-align: center;
+        }
+        
+        .agri-icon {
+            font-size: 4rem;
+            color: var(--agri-green);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .login-title {
+            font-weight: 800;
+            color: var(--agri-dark);
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .tagline {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            margin-top: 5rem;
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--agri-green);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: var(--agri-dark);
+        }
+        
+        .chatbot-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--agri-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        
+        .chatbot-icon:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: var(--agri-dark);
+        }
+        
+        .chatbot-tooltip {
+            position: absolute;
+            right: 70px;
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            width: max-content;
+        }
+        
+        .chatbot-icon:hover .chatbot-tooltip {
+            opacity: 1;
+        }
+        
+        .stats-section {
+            background-color: var(--agri-green);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-radius: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        footer {
+            background-color: var(--agri-dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 5rem;
+        }
+        
+        /* Language selector styles */
+        .language-selector {
+            margin-right: 15px;
+            position: relative;
+        }
+        
+        .language-btn {
+            background: none;
+            border: none;
+            color: var(--agri-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .language-btn:hover {
+            color: var(--agri-green);
+        }
+        
+        .language-btn i {
+            margin-right: 5px;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            right: 0;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            min-width: 120px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .language-selector:hover .language-dropdown {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 5px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .language-option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .language-flag {
+            width: 20px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar with Login Buttons -->
+    <nav class="navbar agri-nav navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>Agri
+            </a>
+            <div class="d-flex align-items-center">
+                <!-- Language Selector -->
+                <div class="language-selector me-3">
+                    <button class="language-btn">
+                        <i class="fas fa-language"></i> English
+                    </button>
+                    <div class="language-dropdown">
+                        <div class="language-option" onclick="changeLanguage('en')">
+                            <img src="https://flagcdn.com/w20/gb.png" class="language-flag" alt="English">
+                            English
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ta')">
+                            <img src="https://flagcdn.com/w20/in.png" class="language-flag" alt="Tamil">
+                            தமிழ் (Tamil)
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="/user_login" class="btn nav-btn user-btn me-2">
+                    <i class="fas fa-user me-2"></i><span class="login-text">User Login</span>
+                </a>
+                <a href="/login" class="btn nav-btn farmer-btn me-2">
+                    <i class="fas fa-tractor me-2"></i><span class="login-text">Farmer Login</span>
+                </a>
+                <a href="/admin_login" class="btn nav-btn admin-btn me-2">
+                    <i class="fas fa-user-shield me-2"></i><span class="login-text">Admin Login</span>
+                </a>
+                <a href="/delivery_login" class="btn nav-btn delivery-btn">
+                    <i class="fas fa-truck me-2"></i><span class="login-text">Delivery Login</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container hero-section">
+        <div class="agri-icon">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <h1 class="login-title" id="welcome-title">Welcome to Agri</h1>
+        <p class="tagline" id="welcome-tagline">
+            Connecting farmers, consumers, and delivery networks for a seamless agricultural ecosystem. 
+            Access markets, manage crops, track deliveries, and grow your business with our platform.
+        </p>
+        
+        <img src="https://cdn.dribbble.com/userupload/24439185/file/original-2c9b06bf14c1c8732d59221e3c498f9f.gif" 
+             class="img-fluid rounded-4 shadow-lg mb-5" 
+             alt="Farmers market" 
+             style="max-height: 400px; width: 100%; object-fit: cover;">
+    </div>
+
+    <!-- Features Section -->
+    <div class="container features">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4 class="feature-title" id="feature1-title">Market Insights</h4>
+                <p id="feature1-desc">Real-time pricing and demand analytics for better decision making</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4 class="feature-title" id="feature2-title">Direct Trade</h4>
+                <p id="feature2-desc">Connect directly with buyers and sellers without intermediaries</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h4 class="feature-title" id="feature3-title">Logistics</h4>
+                <p id="feature3-desc">Efficient delivery routing and tracking for fresh produce</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <h4 class="feature-title" id="feature4-title">Weather Alerts</h4>
+                <p id="feature4-desc">Personalized agricultural weather forecasts and alerts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="container stats-section">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label" id="stat1-label">Farmers Registered</div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-label" id="stat2-label">Active Users</div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-number">500+</div>
+                <div class="stat-label" id="stat3-label">Delivery Partners</div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label" id="stat4-label">Support Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container my-5 py-4">
+        <h2 class="text-center mb-5" style="color: var(--agri-dark);" id="testimonials-title">What Our Community Says</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" 
+                             class="rounded-circle mb-3" 
+                             width="100" 
+                             height="100"
+                             alt="Farmer">
+                        <h5 class="card-title">Rajesh Kumar</h5>
+                        <p class="text-muted">Small Farmer</p>
+                        <p class="card-text" id="testimonial1-text">
+                            "AgriPortal has doubled my income by connecting me directly to buyers. 
+                            The price transparency is game-changing for small farmers like me."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" 
+                             class="rounded-circle mb-3" 
+                             width="100" 
+                             height="100"
+                             alt="Buyer">
+                        <h5 class="card-title">Priya Sharma</h5>
+                        <p class="text-muted">Organic Store Owner</p>
+                        <p class="card-text" id="testimonial2-text">
+                            "I get fresh produce directly from farms at fair prices. 
+                            The quality is consistently better than traditional markets."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" 
+                             class="rounded-circle mb-3" 
+                             width="100" 
+                             height="100"
+                             alt="Delivery">
+                        <h5 class="card-title">Amit Patel</h5>
+                        <p class="text-muted">Delivery Partner</p>
+                        <p class="card-text" id="testimonial3-text">
+                            "The routing system optimizes my deliveries, saving time and fuel. 
+                            More deliveries mean more earnings for me."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-leaf me-2"></i>AgriPortal</h5>
+                    <p id="footer-desc">Empowering the agricultural ecosystem through technology</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 id="quick-links-title">Quick Links</h5>
+                    <a href="#" class="text-white d-block" id="about-link">About Us</a>
+                    <a href="#" class="text-white d-block" id="contact-link">Contact</a>
+                    <a href="#" class="text-white d-block" id="faq-link">FAQs</a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 id="connect-title">Connect With Us</h5>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <p class="mb-0">&copy; 2023 AgriPortal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Icon -->
+    <a href="/guid" class="chatbot-icon">
+        <i class="fas fa-robot"></i>
+        <span class="chatbot-tooltip" id="chatbot-tooltip">Need help? Chat with AgriBot</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                welcomeTitle: "Welcome to Agri",
+                welcomeTagline: "Connecting farmers, consumers, and delivery networks for a seamless agricultural ecosystem. Access markets, manage crops, track deliveries, and grow your business with our platform.",
+                userLogin: "User Login",
+                farmerLogin: "Farmer Login",
+                adminLogin: "Admin Login",
+                deliveryLogin: "Delivery Login",
+                feature1Title: "Market Insights",
+                feature1Desc: "Real-time pricing and demand analytics for better decision making",
+                feature2Title: "Direct Trade",
+                feature2Desc: "Connect directly with buyers and sellers without intermediaries",
+                feature3Title: "Logistics",
+                feature3Desc: "Efficient delivery routing and tracking for fresh produce",
+                feature4Title: "Weather Alerts",
+                feature4Desc: "Personalized agricultural weather forecasts and alerts",
+                stat1Label: "Farmers Registered",
+                stat2Label: "Active Users",
+                stat3Label: "Delivery Partners",
+                stat4Label: "Support Available",
+                testimonialsTitle: "What Our Community Says",
+                testimonial1Text: "\"AgriPortal has doubled my income by connecting me directly to buyers. The price transparency is game-changing for small farmers like me.\"",
+                testimonial2Text: "\"I get fresh produce directly from farms at fair prices. The quality is consistently better than traditional markets.\"",
+                testimonial3Text: "\"The routing system optimizes my deliveries, saving time and fuel. More deliveries mean more earnings for me.\"",
+                footerDesc: "Empowering the agricultural ecosystem through technology",
+                quickLinksTitle: "Quick Links",
+                aboutLink: "About Us",
+                contactLink: "Contact",
+                faqLink: "FAQs",
+                connectTitle: "Connect With Us",
+                chatbotTooltip: "Need help? Chat with AgriBot"
+            },
+            ta: {
+                welcomeTitle: "உழவன் வரவேற்கிறோம்",
+                welcomeTagline: "விவசாயிகள், நுகர்வோர் மற்றும் விநியோக பிணையங்களை இணைக்கும் ஒரு சீரான விவசாய சூழலமைப்பு. எங்கள் தளத்துடன் சந்தைகளை அணுகவும், பயிர்களை நிர்வகிக்கவும், விநியோகங்களை கண்காணிக்கவும், உங்கள் வணிகத்தை வளர்க்கவும்.",
+                userLogin: "பயனர் உள்நுழைவு",
+                farmerLogin: "விவசாயி உள்நுழைவு",
+                adminLogin: "நிர்வாகி உள்நுழைவு",
+                deliveryLogin: "டெலிவரி உள்நுழைவு",
+                feature1Title: "சந்தை நுண்ணறிவு",
+                feature1Desc: "சிறந்த முடிவெடுப்பதற்கான நிகழ்நேர விலை மற்றும் தேவை பகுப்பாய்வு",
+                feature2Title: "நேரடி வர்த்தகம்",
+                feature2Desc: "இடைத்தரகர்கள் இல்லாமல் வாங்குபவர்கள் மற்றும் விற்பனையாளர்களுடன் நேரடியாக இணைக்கவும்",
+                feature3Title: "லாஜிஸ்டிக்ஸ்",
+                feature3Desc: "புதிய பொருட்களுக்கான திறமையான விநியோக வழித்தடம் மற்றும் கண்காணிப்பு",
+                feature4Title: "வானிலை எச்சரிக்கைகள்",
+                feature4Desc: "தனிப்பயனாக்கப்பட்ட விவசாய வானிலை முன்னறிவிப்புகள் மற்றும் எச்சரிக்கைகள்",
+                stat1Label: "பதிவு செய்யப்பட்ட விவசாயிகள்",
+                stat2Label: "செயலில் உள்ள பயனர்கள்",
+                stat3Label: "டெலிவரி பங்காளிகள்",
+                stat4Label: "24/7 ஆதரவு கிடைக்கும்",
+                testimonialsTitle: "எங்கள் சமூகம் என்ன சொல்கிறது",
+                testimonial1Text: "\"உழவன் மண்டி எனது வருமானத்தை இரட்டிப்பாக்கியுள்ளது, என்னை நேரடியாக வாங்குபவர்களுடன் இணைப்பதன் மூலம். விலை வெளிப்படைத்தன்மை என்னைப் போன்ற சிறு விவசாயிகளுக்கு விளையாட்டை மாற்றும் விஷயம்.\"",
+                testimonial2Text: "\"நான் பண்ணைகளில் இருந்து நேரடியாக நியாயமான விலையில் புதிய பொருட்களைப் பெறுகிறேன். தரம் பாரம்பரிய சந்தைகளை விட தொடர்ந்து சிறந்தது.\"",
+                testimonial3Text: "\"வழித்தட அமைப்பு எனது விநியோகங்களை மேம்படுத்துகிறது, நேரம் மற்றும் எரிபொருளை சேமிக்கிறது. அதிக விநியோகங்கள் எனக்கு அதிக வருவாய் என்று பொருள்.\"",
+                footerDesc: "தொழில்நுட்பம் மூலம் விவசாய சூழலமைப்பை மேம்படுத்துதல்",
+                quickLinksTitle: "விரைவு இணைப்புகள்",
+                aboutLink: "எங்களைப் பற்றி",
+                contactLink: "தொடர்பு",
+                faqLink: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+                connectTitle: "எங்களுடன் இணைக்கவும்",
+                chatbotTooltip: "உதவி தேவையா? AgriBot உடன் அரட்டையடிக்கவும்"
+            }
+        };
+
+        // Function to change language
+        function changeLanguage(language) {
+            const langData = translations[language];
+            
+            // Update all elements with translations
+            document.getElementById('welcome-title').textContent = langData.welcomeTitle;
+            document.getElementById('welcome-tagline').textContent = langData.welcomeTagline;
+            
+            // Update login buttons
+            document.querySelectorAll('.login-text').forEach((el, index) => {
+                if(index === 0) el.textContent = langData.userLogin;
+                if(index === 1) el.textContent = langData.farmerLogin;
+                if(index === 2) el.textContent = langData.adminLogin;
+                if(index === 3) el.textContent = langData.deliveryLogin;
+            });
+            
+            // Update features
+            document.getElementById('feature1-title').textContent = langData.feature1Title;
+            document.getElementById('feature1-desc').textContent = langData.feature1Desc;
+            document.getElementById('feature2-title').textContent = langData.feature2Title;
+            document.getElementById('feature2-desc').textContent = langData.feature2Desc;
+            document.getElementById('feature3-title').textContent = langData.feature3Title;
+            document.getElementById('feature3-desc').textContent = langData.feature3Desc;
+            document.getElementById('feature4-title').textContent = langData.feature4Title;
+            document.getElementById('feature4-desc').textContent = langData.feature4Desc;
+            
+            // Update stats
+            document.getElementById('stat1-label').textContent = langData.stat1Label;
+            document.getElementById('stat2-label').textContent = langData.stat2Label;
+            document.getElementById('stat3-label').textContent = langData.stat3Label;
+            document.getElementById('stat4-label').textContent = langData.stat4Label;
+            
+            // Update testimonials
+            document.getElementById('testimonials-title').textContent = langData.testimonialsTitle;
+            document.getElementById('testimonial1-text').textContent = langData.testimonial1Text;
+            document.getElementById('testimonial2-text').textContent = langData.testimonial2Text;
+            document.getElementById('testimonial3-text').textContent = langData.testimonial3Text;
+            
+            // Update footer
+            document.getElementById('footer-desc').textContent = langData.footerDesc;
+            document.getElementById('quick-links-title').textContent = langData.quickLinksTitle;
+            document.getElementById('about-link').textContent = langData.aboutLink;
+            document.getElementById('contact-link').textContent = langData.contactLink;
+            document.getElementById('faq-link').textContent = langData.faqLink;
+            document.getElementById('connect-title').textContent = langData.connectTitle;
+            
+            // Update chatbot tooltip
+            document.getElementById('chatbot-tooltip').textContent = langData.chatbotTooltip;
+            
+            // Update language selector button
+            document.querySelector('.language-btn').innerHTML = 
+                `<i class="fas fa-language"></i> ${language === 'en' ? 'English' : 'தமிழ்'}`;
+        }
+    </script>
+</body>
+</html>

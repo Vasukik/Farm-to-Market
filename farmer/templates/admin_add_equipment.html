@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Farming Equipment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-group:focus-within label {
+            color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        .file-upload {
+            border: 2px dashed #d1d5db;
+            transition: all 0.3s ease;
+        }
+        .file-upload:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        .file-upload.dragover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Form Header -->
+            <div class="bg-gradient-to-r from-green-600 to-green-800 p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold">
+                            <i class="fas fa-tractor mr-2"></i> Add Farming Equipment
+                        </h1>
+                        <p class="text-green-100 mt-1">Register new equipment for rental</p>
+                    </div>
+                    <div class="bg-white/20 p-3 rounded-full">
+                        <i class="fas fa-tools text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <form method="POST" enctype="multipart/form-data" class="p-6 space-y-6">
+                <!-- Equipment Name -->
+                <div class="form-group">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                        <i class="fas fa-tag mr-1"></i> Equipment Name
+                    </label>
+                    <input type="text" name="name" id="name" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                        placeholder="e.g. John Deere Tractor">
+                </div>
+
+                <!-- Price and Time Limit -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rent Price -->
+                    <div class="form-group">
+                        <label for="rent_price" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                            <i class="fas fa-money-bill-wave mr-1"></i> Rent Price (per day)
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-gray-500">$</span>
+                            </div>
+                            <input type="number" name="rent_price" id="rent_price" required min="0" step="0.01"
+                                class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                                placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <!-- Time Limit -->
+                    <div class="form-group">
+                        <label for="time_limit" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                            <i class="fas fa-clock mr-1"></i> Rental Time Limit
+                        </label>
+                        <input type="text" name="time_limit" id="time_limit" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                            placeholder="e.g. 7 days, monthly">
+                    </div>
+                </div>
+
+                <!-- Cultivation Type -->
+                <div class="form-group">
+                    <label for="cultivate_type" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                        <i class="fas fa-seedling mr-1"></i> Cultivation Type
+                    </label>
+                    <select name="cultivate_type" id="cultivate_type" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200">
+                        <option value="" disabled selected>Select cultivation type</option>
+                        <option value="Crops">Crops</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Poultry">Poultry</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description" class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                        <i class="fas fa-align-left mr-1"></i> Equipment Description
+                    </label>
+                    <textarea name="description" id="description" rows="4" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                        placeholder="Describe the equipment features and specifications..."></textarea>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1 transition-all duration-200">
+                        <i class="fas fa-camera mr-1"></i> Equipment Image
+                    </label>
+                    <div id="dropZone" class="file-upload relative rounded-lg p-6 text-center cursor-pointer">
+                        <input type="file" name="image" id="image" accept="image/*" required
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div class="space-y-2">
+                            <div class="mx-auto w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cloud-upload-alt text-gray-400 text-xl"></i>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                <span class="font-medium text-blue-600">Click to upload</span> or drag and drop
+                            </p>
+                            <p class="text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
+                        </div>
+                        <div id="fileName" class="mt-3 text-sm font-medium text-gray-700 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md hover:shadow-lg flex items-center justify-center">
+                    <i class="fas fa-plus-circle mr-2"></i> Add Equipment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // File upload handling
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('image');
+        const fileNameDisplay = document.getElementById('fileName');
+
+        // Highlight drop zone when dragging over
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+            });
+        });
+
+        // Handle dropped files
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileNameDisplay();
+            }
+        });
+
+        // Handle selected files
+        fileInput.addEventListener('change', updateFileNameDisplay);
+
+        function updateFileNameDisplay() {
+            if (fileInput.files.length) {
+                fileNameDisplay.textContent = fileInput.files[0].name;
+                fileNameDisplay.classList.remove('hidden');
+                dropZone.querySelector('p').classList.add('hidden');
+            } else {
+                fileNameDisplay.classList.add('hidden');
+                dropZone.querySelector('p').classList.remove('hidden');
+            }
+        }
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            // You can add additional validation here if needed
+            console.log('Form submitted');
+        });
+    </script>
+</body>
+</html>

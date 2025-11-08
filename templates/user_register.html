@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration | AgriPortal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #24e716, #c1e4be, #e4d12c);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+    }
+    .tamil {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+  <div class="w-full max-w-xl bg-white shadow-xl rounded-xl overflow-hidden">
+    <!-- Header -->
+    <div class="bg-green-600 text-white text-center py-6">
+      <i class="bi bi-person-circle text-4xl mb-2"></i>
+      <h1 class="text-2xl font-bold">Create Account</h1>
+      <p class="text-sm mt-1">புதிய கணக்கு உருவாக்கவும்</p>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6">
+      <!-- Flash Message Placeholder (uncomment in backend) -->
+      <!-- {% if error %}<div class="bg-red-100 text-red-800 p-3 rounded mb-4">{{ error }}</div>{% endif %} -->
+
+      <form method="POST" class="space-y-5">
+        <!-- Full Name -->
+        <div>
+          <label class="block font-medium mb-1" for="name">Full Name <span class="tamil">(முழுப் பெயர்)</span></label>
+          <div class="relative">
+            <i class="bi bi-person-fill absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="name" name="name" placeholder="Enter your full name / உங்கள் முழுப் பெயர்" required class="form-input pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg"/>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block font-medium mb-1" for="email">Email Address <span class="tamil">(மின்னஞ்சல் முகவரி)</span></label>
+          <div class="relative">
+            <i class="bi bi-envelope-fill absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="email" id="email" name="email" placeholder="Enter your email / உங்கள் மின்னஞ்சல்" required class="form-input pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg"/>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div>
+          <label class="block font-medium mb-1" for="mobile">Mobile Number <span class="tamil">(அலைபேசி எண்)</span></label>
+          <div class="relative">
+            <i class="bi bi-telephone-fill absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number / உங்கள் மொபைல் எண்" required class="form-input pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg" maxlength="10"/>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label class="block font-medium mb-1" for="location">Location <span class="tamil">(இடம்)</span></label>
+          <div class="relative">
+            <i class="bi bi-geo-alt-fill absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="location" name="location" placeholder="Enter your location / உங்கள் இருப்பிடம்" required class="form-input pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg"/>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block font-medium mb-1" for="password">Password <span class="tamil">(கடவுச்சொல்)</span></label>
+          <div class="relative">
+            <i class="bi bi-lock-fill absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="password" id="password" name="password" placeholder="Create a password / கடவுச்சொல்லை உள்ளிடவும்" required class="form-input pl-10 pr-10 py-2 w-full border border-gray-300 rounded-lg"/>
+            <i class="bi bi-eye-fill absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <!-- Register Button -->
+        <button type="submit" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition">
+          <i class="bi bi-person-plus-fill mr-2"></i> Register / பதிவு செய்யவும்
+        </button>
+
+        <!-- Login Link -->
+        <div class="text-center text-sm mt-4">
+          Already have an account? <a href="/user_login" class="text-green-600 font-medium hover:underline">Login here</a><br/>
+          <span class="tamil">ஏற்கனவே கணக்கு உள்ளதா? <a href="/user_login" class="text-green-600 hover:underline">உள்நுழைய இங்கே கிளிக் செய்யவும்</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', () => {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      togglePassword.classList.toggle('bi-eye-fill');
+      togglePassword.classList.toggle('bi-eye-slash-fill');
+    });
+
+    // Limit mobile input to digits
+    document.getElementById('mobile').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').substring(0, 10);
+    });
+
+    // Autofocus name field
+    window.onload = function () {
+      document.getElementById('name').focus();
+    };
+  </script>
+</body>
+</html>

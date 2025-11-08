@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet"> <!-- FontAwesome Icons -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #00c6ff, #0072ff); /* Gradient background */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .form-container h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .input-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-container input {
+            width: 100%;
+            padding: 12px 40px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .input-container i {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 18px;
+            color: #0072ff;
+        }
+        button {
+            background-color: #0072ff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #005bb5;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        .footer a {
+            text-decoration: none;
+            color: #0072ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>OTP Verification</h2>
+        <form method="POST">
+            <div class="input-container">
+                <i class="fas fa-key"></i> <!-- Icon for OTP input -->
+                <input type="text" name="otp" placeholder="Enter your OTP" required>
+            </div>
+            <button type="submit">Verify</button>
+        </form>
+        <div class="footer">
+            <p>Didn't receive an OTP? <a href="#">Resend OTP</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

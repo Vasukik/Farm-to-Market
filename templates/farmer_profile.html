@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #388E3C;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .profile-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .profile-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .farmer-details {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .farmer-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .detail-item i {
+            color: var(--primary-color);
+            margin-top: 3px;
+        }
+        
+        .products-section {
+            margin-top: 0;
+        }
+        
+        .products-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: rgba(76, 175, 80, 0.05);
+        }
+        
+        .product-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .no-products {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .not-found {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .verified {
+            background-color: #E8F5E9;
+            color: var(--secondary-color);
+        }
+        
+        .not-verified {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if farmer %}
+        <div class="profile-header">
+            <h2><i class="fas fa-user-tie"></i> Farmer Profile</h2>
+            <div class="profile-badge">
+                {% if farmer[8] == 1 %}
+                <i class="fas fa-check-circle"></i> Verified Farmer
+                {% else %}
+                <i class="fas fa-clock"></i> Pending Verification
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="farmer-details">
+                <h3><i class="fas fa-info-circle"></i> Personal Information</h3>
+                
+                <div class="detail-item">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <strong>Username:</strong><br>
+                        {{ farmer[1] }}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <div>
+                        <strong>Age:</strong><br>
+                        {{ farmer[2] }}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong><br>
+                        {{ farmer[4] }}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Mobile:</strong><br>
+                        {{ farmer[5] }}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Location:</strong><br>
+                        {{ farmer[6] }}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Verification Status:</strong><br>
+                        <span class="verification-badge {% if farmer[8] == 1 %}verified{% else %}not-verified{% endif %}">
+                            {% if farmer[8] == 1 %}
+                            <i class="fas fa-check-circle"></i> Verified
+                            {% else %}
+                            <i class="fas fa-exclamation-circle"></i> Not Verified
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-section">
+                <h3><i class="fas fa-seedling"></i> Products by {{ farmer[1] }}</h3>
+                
+                {% if products %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Image</th>
+                            <th>Quantity</th>
+                            <th>Quality</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product[0] }}</td> <!-- Product Name -->
+                            <td>
+                                <img src="{{ url_for('static', filename='uploads/' + product[1]) }}" 
+                                     alt="{{ product[0] }}" 
+                                     class="product-img">
+                            </td>
+                            <td>{{ product[2] }} kg</td> <!-- Quantity -->
+                            <td>{{ product[4] }}%</td> <!-- Quality -->
+                            <td>${{ product[3] }}</td> <!-- Price -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                {% else %}
+                <div class="no-products">
+                    <i class="fas fa-box-open" style="font-size: 24px; margin-bottom: 10px;"></i>
+                    <p>No products found for this farmer.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="not-found">
+            <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #FFC107; margin-bottom: 20px;"></i>
+            <h2>Farmer Not Found</h2>
+            <p>The farmer you're looking for doesn't exist or has been removed.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
